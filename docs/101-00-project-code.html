@@ -1,0 +1,191 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-01-02T15:12:49.915404"><title>Correction du projet : Gestionnaire de Contacts en Console avec SQLite | .NET et C#</title><script type="application/json" id="virtual-toc-data">[{"id":"tape-0-pr-requis-15-minutes","level":0,"title":"Étape 0 : Prérequis (15 minutes)","anchor":"#tape-0-pr-requis-15-minutes"},{"id":"tape-1-le-mod-le-de-donn-es-15-minutes","level":0,"title":"Étape 1 : Le Modèle de Données (15 minutes)","anchor":"#tape-1-le-mod-le-de-donn-es-15-minutes"},{"id":"tape-2-la-couche-d-acc-s-aux-donn-es-1h30","level":0,"title":"Étape 2 : La Couche d\u0027Accès aux Données (1h30)","anchor":"#tape-2-la-couche-d-acc-s-aux-donn-es-1h30"},{"id":"tape-3-l-interface-utilisateur-en-console-1h30","level":0,"title":"Étape 3 : L\u0027Interface Utilisateur en Console (1h30)","anchor":"#tape-3-l-interface-utilisateur-en-console-1h30"},{"id":"tape-4-bonus-am-liorations-30-minutes","level":0,"title":"Étape 4 (Bonus) : Améliorations (30 minutes)","anchor":"#tape-4-bonus-am-liorations-30-minutes"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Correction du projet : Gestionnaire de Contacts en Console avec SQLite | .NET et C#"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content=".NET et C# Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/101-00-project-code.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Correction du projet : Gestionnaire de Contacts en Console avec SQLite | .NET et C#"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/101-00-project-code.html#webpage",
+    "url": "writerside-documentation/101-00-project-code.html",
+    "name": "Correction du projet : Gestionnaire de Contacts en Console avec SQLite | .NET et C#",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": ".NET et C# Help"
+}</script><!-- End Schema.org --></head><body data-id="101-00-project-code" data-main-title="Correction du projet : Gestionnaire de Contacts en Console avec SQLite" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="100-00-final-project.md|Projet : Gestionnaire de Contacts en Ligne de Commande (CLI)"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>.NET et C#  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="101-00-project-code" id="101-00-project-code.md">Correction du projet : Gestionnaire de Contacts en Console avec SQLite</h1><p id="-jvmjyb_3"><span class="control" id="-jvmjyb_13">Objectif :</span> Cr&eacute;er une application en ligne de commande (CLI) pour g&eacute;rer une liste de contacts personnels. L'application permettra d'ajouter, de lister, de rechercher et de supprimer des contacts. Les donn&eacute;es seront stock&eacute;es de mani&egrave;re persistante dans une base de donn&eacute;es SQLite.</p><p id="-jvmjyb_4"><span class="control" id="-jvmjyb_14">Dur&eacute;e estim&eacute;e :</span> 3 &agrave; 4 heures.</p><p id="-jvmjyb_5"><span class="control" id="-jvmjyb_15">Comp&eacute;tences mises en pratique :</span></p><ul class="list _bullet" id="-jvmjyb_6"><li class="list__item" id="-jvmjyb_16"><p id="-jvmjyb_21">Structure de projet (biblioth&egrave;que de classes + application console).</p></li><li class="list__item" id="-jvmjyb_17"><p id="-jvmjyb_22">Programmation Orient&eacute;e Objet (cr&eacute;ation d'une classe <code class="code" id="-jvmjyb_23">Contact</code>).</p></li><li class="list__item" id="-jvmjyb_18"><p id="-jvmjyb_24">ADO.NET (connexion, commandes param&eacute;tr&eacute;es, lecture de donn&eacute;es).</p></li><li class="list__item" id="-jvmjyb_19"><p id="-jvmjyb_25">Gestion des d&eacute;pendances avec NuGet (pour le fournisseur de donn&eacute;es SQLite).</p></li><li class="list__item" id="-jvmjyb_20"><p id="-jvmjyb_26">Gestion des exceptions.</p></li></ul><section class="chapter"><h2 id="tape-0-pr-requis-15-minutes" data-toc="tape-0-pr-requis-15-minutes"><span class="control" id="-jvmjyb_30">&Eacute;tape 0 : Pr&eacute;requis (15 minutes)</span></h2><ol class="list _decimal" id="-jvmjyb_28" type="1"><li class="list__item" id="-jvmjyb_31"><p id="-jvmjyb_33"><span class="control" id="-jvmjyb_35">Installer le fournisseur de donn&eacute;es SQLite :</span></p><ul class="list _bullet" id="-jvmjyb_34"><li class="list__item" id="-jvmjyb_36"><p id="-jvmjyb_38">Cr&eacute;ez une nouvelle solution avec un projet d'application console nomm&eacute; <code class="code" id="-jvmjyb_39">ContactManager.ConsoleApp</code>.</p></li><li class="list__item" id="-jvmjyb_37"><p id="-jvmjyb_40">Via le gestionnaire de paquets NuGet, installez le paquet <code class="code" id="-jvmjyb_41">Microsoft.Data.Sqlite</code> dans votre projet. C'est le fournisseur ADO.NET pour SQLite.</p></li></ul></li><li class="list__item" id="-jvmjyb_32"><p id="-jvmjyb_42"><span class="control" id="-jvmjyb_46">Pr&eacute;parer la base de donn&eacute;es :</span></p><ul class="list _bullet" id="-jvmjyb_43"><li class="list__item" id="-jvmjyb_47"><p id="-jvmjyb_50">Pour interagir facilement avec la base de donn&eacute;es SQLite, t&eacute;l&eacute;chargez un outil comme <span class="control" id="-jvmjyb_51">DB Browser for SQLite</span>. C'est un outil gratuit et l&eacute;ger.</p></li><li class="list__item" id="-jvmjyb_48"><p id="-jvmjyb_52">Cr&eacute;ez un nouveau fichier de base de donn&eacute;es vide nomm&eacute; <code class="code" id="-jvmjyb_53">contacts.db</code> &agrave; la racine de votre projet.</p></li><li class="list__item" id="-jvmjyb_49"><p id="-jvmjyb_54">Ouvrez ce fichier avec DB Browser for SQLite et ex&eacute;cutez le script SQL suivant pour cr&eacute;er la table :</p></li></ul><div class="code-block" data-lang="sql">
+CREATE TABLE &quot;Contacts&quot; (
+    &quot;Id&quot;    INTEGER NOT NULL,
+    &quot;Name&quot;  TEXT NOT NULL,
+    &quot;Email&quot; TEXT,
+    &quot;PhoneNumber&quot;   TEXT,
+    PRIMARY KEY(&quot;Id&quot; AUTOINCREMENT)
+);
+</div><ul class="list _bullet" id="-jvmjyb_45"><li class="list__item" id="-jvmjyb_55"><p id="-jvmjyb_56">Ajoutez manuellement un ou deux contacts pour avoir des donn&eacute;es de test.</p></li></ul></li></ol></section><section class="chapter"><h2 id="tape-1-le-mod-le-de-donn-es-15-minutes" data-toc="tape-1-le-mod-le-de-donn-es-15-minutes"><span class="control" id="-jvmjyb_62">&Eacute;tape 1 : Le Mod&egrave;le de Donn&eacute;es (15 minutes)</span></h2><p id="-jvmjyb_58">Dans votre projet <code class="code" id="-jvmjyb_63">ContactManager.ConsoleApp</code>, cr&eacute;ez une nouvelle classe <code class="code" id="-jvmjyb_64">Contact.cs</code>.</p><div class="code-block" data-lang="csharp">
+// ContactManager.ConsoleApp/Contact.cs
+public class Contact
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string? Email { get; set; }
+    public string? PhoneNumber { get; set; }
+}
+</div><p id="-jvmjyb_60"><span class="emphasis" id="-jvmjyb_65">Cette classe simple repr&eacute;sente la structure de notre table <code class="code" id="-jvmjyb_66">Contacts</code> sous forme d'objet C#.</span></p></section><section class="chapter"><h2 id="tape-2-la-couche-d-acc-s-aux-donn-es-1h30" data-toc="tape-2-la-couche-d-acc-s-aux-donn-es-1h30"><span class="control" id="-jvmjyb_71">&Eacute;tape 2 : La Couche d'Acc&egrave;s aux Donn&eacute;es (1h30)</span></h2><p id="-jvmjyb_68">C'est le c&oelig;ur du projet. Cr&eacute;ez une nouvelle classe <code class="code" id="-jvmjyb_72">ContactRepository.cs</code>. C'est elle qui contiendra tout le code ADO.NET.</p><ol class="list _decimal" id="-jvmjyb_69" type="1"><li class="list__item" id="-jvmjyb_73"><p id="-jvmjyb_77"><span class="control" id="-jvmjyb_80">La Cha&icirc;ne de Connexion :</span></p><ul class="list _bullet" id="-jvmjyb_78"><li class="list__item" id="-jvmjyb_81"><p id="-jvmjyb_82">Au d&eacute;but de la classe, d&eacute;finissez la cha&icirc;ne de connexion. Pour SQLite, c'est tr&egrave;s simple.</p></li></ul><div class="code-block" data-lang="csharp">
+// ContactManager.ConsoleApp/ContactRepository.cs
+using Microsoft.Data.Sqlite;
+
+public class ContactRepository
+{
+    private readonly string _connectionString = &quot;Data Source=contacts.db&quot;;
+
+    // ... méthodes à venir ...
+}
+</div></li><li class="list__item" id="-jvmjyb_74"><p id="-jvmjyb_83"><span class="control" id="-jvmjyb_86">Lister tous les contacts (<code class="code" id="-jvmjyb_87">GetAll</code>) :</span></p><ul class="list _bullet" id="-jvmjyb_84"><li class="list__item" id="-jvmjyb_88"><p id="-jvmjyb_89">Cr&eacute;ez une m&eacute;thode <code class="code" id="-jvmjyb_90">public List&lt;Contact&gt; GetAllContacts()</code> qui lit tous les contacts de la table et les retourne sous forme de <code class="code" id="-jvmjyb_91">List&lt;Contact&gt;</code>.</p></li></ul><div class="code-block" data-lang="csharp">
+public List&lt;Contact&gt; GetAllContacts()
+{
+    var contacts = new List&lt;Contact&gt;();
+    using (var connection = new SqliteConnection(_connectionString))
+    {
+        connection.Open();
+        var command = connection.CreateCommand();
+        command.CommandText = &quot;SELECT Id, Name, Email, PhoneNumber FROM Contacts&quot;;
+
+        using (var reader = command.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                contacts.Add(new Contact
+                {
+                    Id = reader.GetInt32(0),
+                    Name = reader.GetString(1),
+                    Email = reader.IsDBNull(2) ? null : reader.GetString(2),
+                    PhoneNumber = reader.IsDBNull(3) ? null : reader.GetString(3)
+                });
+            }
+        }
+    }
+    return contacts;
+}
+</div></li><li class="list__item" id="-jvmjyb_75"><p id="-jvmjyb_92"><span class="control" id="-jvmjyb_96">Ajouter un contact (<code class="code" id="-jvmjyb_97">Add</code>) :</span></p><ul class="list _bullet" id="-jvmjyb_93"><li class="list__item" id="-jvmjyb_98"><p id="-jvmjyb_99">Cr&eacute;ez une m&eacute;thode <code class="code" id="-jvmjyb_100">public void AddContact(Contact contact)</code> qui ins&egrave;re un nouveau contact dans la base de donn&eacute;es. Utilisez des <span class="control" id="-jvmjyb_101">param&egrave;tres</span>!</p></li></ul><div class="code-block" data-lang="csharp">
+public void AddContact(Contact contact)
+{
+    using (var connection = new SqliteConnection(_connectionString))
+    {
+        connection.Open();
+        var command = connection.CreateCommand();
+        command.CommandText = 
+            &quot;INSERT INTO Contacts (Name, Email, PhoneNumber) &quot; +
+            &quot;VALUES ($name, $email, $phone)&quot;;
+
+        command.Parameters.AddWithValue(&quot;$name&quot;, contact.Name);
+        command.Parameters.AddWithValue(&quot;$email&quot;, contact.Email ?? (object)DBNull.Value);
+        command.Parameters.AddWithValue(&quot;$phone&quot;, contact.PhoneNumber ?? (object)DBNull.Value);
+
+        command.ExecuteNonQuery();
+    }
+}
+</div><p id="-jvmjyb_95"><span class="emphasis" id="-jvmjyb_102">Note : La syntaxe des param&egrave;tres pour SQLite est <code class="code" id="-jvmjyb_103">$param</code> ou <code class="code" id="-jvmjyb_104">@param</code>. <code class="code" id="-jvmjyb_105">?? (object)DBNull.Value</code> est une astuce pour g&eacute;rer correctement les valeurs <code class="code" id="-jvmjyb_106">null</code>.</span></p></li><li class="list__item" id="-jvmjyb_76"><p id="-jvmjyb_107"><span class="control" id="-jvmjyb_110">Supprimer un contact (<code class="code" id="-jvmjyb_111">Delete</code>) :</span></p><ul class="list _bullet" id="-jvmjyb_108"><li class="list__item" id="-jvmjyb_112"><p id="-jvmjyb_113">Cr&eacute;ez une m&eacute;thode <code class="code" id="-jvmjyb_114">public void DeleteContact(int id)</code> qui supprime un contact par son ID.</p></li></ul><div class="code-block" data-lang="csharp">
+public void DeleteContact(int id)
+{
+    using (var connection = new SqliteConnection(_connectionString))
+    {
+        connection.Open();
+        var command = connection.CreateCommand();
+        command.CommandText = &quot;DELETE FROM Contacts WHERE Id = $id&quot;;
+        command.Parameters.AddWithValue(&quot;$id&quot;, id);
+        command.ExecuteNonQuery();
+    }
+}
+</div></li></ol></section><section class="chapter"><h2 id="tape-3-l-interface-utilisateur-en-console-1h30" data-toc="tape-3-l-interface-utilisateur-en-console-1h30"><span class="control" id="-jvmjyb_119">&Eacute;tape 3 : L'Interface Utilisateur en Console (1h30)</span></h2><p id="-jvmjyb_116">Maintenant, assemblons le tout dans votre fichier <code class="code" id="-jvmjyb_120">Program.cs</code>. Le but est de cr&eacute;er un menu interactif.</p><ol class="list _decimal" id="-jvmjyb_117" type="1"><li class="list__item" id="-jvmjyb_121"><p id="-jvmjyb_123"><span class="control" id="-jvmjyb_126">Structure du menu principal :</span></p><ul class="list _bullet" id="-jvmjyb_124"><li class="list__item" id="-jvmjyb_127"><p id="-jvmjyb_128">Utilisez une boucle <code class="code" id="-jvmjyb_129">while</code> pour afficher un menu en continu et attendre la saisie de l'utilisateur.</p></li></ul><div class="code-block" data-lang="csharp">
+// Program.cs
+var repository = new ContactRepository();
+
+while (true)
+{
+    Console.WriteLine(&quot;\n--- Gestionnaire de Contacts ---&quot;);
+    Console.WriteLine(&quot;1. Lister tous les contacts&quot;);
+    Console.WriteLine(&quot;2. Ajouter un contact&quot;);
+    Console.WriteLine(&quot;3. Supprimer un contact&quot;);
+    Console.WriteLine(&quot;4. Quitter&quot;);
+    Console.Write(&quot;Votre choix : &quot;);
+
+    var choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case &quot;1&quot;:
+            ListAllContacts(repository);
+            break;
+        case &quot;2&quot;:
+            AddContact(repository);
+            break;
+        case &quot;3&quot;:
+            DeleteContact(repository);
+            break;
+        case &quot;4&quot;:
+            return; // Quitte l'application
+        default:
+            Console.WriteLine(&quot;Choix invalide.&quot;);
+            break;
+    }
+}
+</div></li><li class="list__item" id="-jvmjyb_122"><p id="-jvmjyb_130"><span class="control" id="-jvmjyb_133">Impl&eacute;menter les m&eacute;thodes du menu :</span></p><ul class="list _bullet" id="-jvmjyb_131"><li class="list__item" id="-jvmjyb_134"><p id="-jvmjyb_135">Cr&eacute;ez des m&eacute;thodes statiques pour chaque action afin de garder le <code class="code" id="-jvmjyb_136">Main</code> propre.</p></li></ul><div class="code-block" data-lang="csharp">
+static void ListAllContacts(ContactRepository repo)
+{
+    Console.WriteLine(&quot;\n--- Liste des contacts ---&quot;);
+    var contacts = repo.GetAllContacts();
+    if (contacts.Count == 0)
+    {
+        Console.WriteLine(&quot;Aucun contact trouvé.&quot;);
+        return;
+    }
+    foreach (var c in contacts)
+    {
+        Console.WriteLine(
+            $&quot;ID: {c.Id} | Nom: {c.Name} | Email: {c.Email ?? &quot;N/A&quot;} | Tél: {c.PhoneNumber ?? &quot;N/A&quot;}&quot;
+        );
+    }
+}
+
+static void AddContact(ContactRepository repo)
+{
+    Console.WriteLine(&quot;\n--- Ajouter un nouveau contact ---&quot;);
+    Console.Write(&quot;Nom : &quot;);
+    string name = Console.ReadLine() ?? &quot;&quot;;
+    Console.Write(&quot;Email : &quot;);
+    string email = Console.ReadLine() ?? &quot;&quot;;
+    Console.Write(&quot;Téléphone : &quot;);
+    string phone = Console.ReadLine() ?? &quot;&quot;;
+
+    if (string.IsNullOrWhiteSpace(name))
+    {
+        Console.WriteLine(&quot;Le nom ne peut pas être vide.&quot;);
+        return;
+    }
+
+    var newContact = new Contact
+    {
+        Name = name,
+        Email = string.IsNullOrWhiteSpace(email) ? null : email,
+        PhoneNumber = string.IsNullOrWhiteSpace(phone) ? null : phone
+    };
+
+    repo.AddContact(newContact);
+    Console.WriteLine(&quot;Contact ajouté avec succès !&quot;);
+}
+
+static void DeleteContact(ContactRepository repo)
+{
+    Console.WriteLine(&quot;\n--- Supprimer un contact ---&quot;);
+    Console.Write(&quot;Entrez l'ID du contact à supprimer : &quot;);
+    if (int.TryParse(Console.ReadLine(), out int id))
+    {
+        repo.DeleteContact(id);
+        Console.WriteLine(&quot;Contact supprimé (s'il existait).&quot;);
+    }
+    else
+    {
+        Console.WriteLine(&quot;ID invalide.&quot;);
+    }
+}
+</div></li></ol></section><section class="chapter"><h2 id="tape-4-bonus-am-liorations-30-minutes" data-toc="tape-4-bonus-am-liorations-30-minutes"><span class="control" id="-jvmjyb_140">&Eacute;tape 4 (Bonus) : Am&eacute;liorations (30 minutes)</span></h2><p id="-jvmjyb_138">Si vous avez le temps, ajoutez une ou plusieurs de ces fonctionnalit&eacute;s :</p><ul class="list _bullet" id="-jvmjyb_139"><li class="list__item" id="-jvmjyb_141"><p id="-jvmjyb_144"><span class="control" id="-jvmjyb_146">Recherche de contact :</span></p><ul class="list _bullet" id="-jvmjyb_145"><li class="list__item" id="-jvmjyb_147"><p id="-jvmjyb_151">Ajoutez une option &quot;5. Rechercher un contact&quot; au menu.</p></li><li class="list__item" id="-jvmjyb_148"><p id="-jvmjyb_152">Cr&eacute;ez une m&eacute;thode <code class="code" id="-jvmjyb_153">SearchContacts(string searchTerm)</code> dans le <code class="code" id="-jvmjyb_154">ContactRepository</code> qui utilise une requ&ecirc;te <code class="code" id="-jvmjyb_155">LIKE</code> pour chercher dans le nom.</p></li><li class="list__item" id="-jvmjyb_149"><p id="-jvmjyb_156"><code class="code" id="-jvmjyb_157">command.CommandText = &quot;SELECT ... WHERE Name LIKE $term&quot;;</code></p></li><li class="list__item" id="-jvmjyb_150"><p id="-jvmjyb_158"><code class="code" id="-jvmjyb_159">command.Parameters.AddWithValue(&quot;$term&quot;, $&quot;%{searchTerm}%&quot;);</code></p></li></ul></li><li class="list__item" id="-jvmjyb_142"><p id="-jvmjyb_160"><span class="control" id="-jvmjyb_162">Mise &agrave; jour de contact :</span></p><ul class="list _bullet" id="-jvmjyb_161"><li class="list__item" id="-jvmjyb_163"><p id="-jvmjyb_165">Ajoutez une option pour modifier un contact existant.</p></li><li class="list__item" id="-jvmjyb_164"><p id="-jvmjyb_166">Cr&eacute;ez une m&eacute;thode <code class="code" id="-jvmjyb_167">UpdateContact(Contact contact)</code> dans le repository.</p></li></ul></li><li class="list__item" id="-jvmjyb_143"><p id="-jvmjyb_168"><span class="control" id="-jvmjyb_170">Meilleure structure :</span></p><ul class="list _bullet" id="-jvmjyb_169"><li class="list__item" id="-jvmjyb_171"><p id="-jvmjyb_172">D&eacute;placez les classes <code class="code" id="-jvmjyb_173">Contact</code> et <code class="code" id="-jvmjyb_174">ContactRepository</code> dans un projet de <span class="control" id="-jvmjyb_175">biblioth&egrave;que de classes</span> s&eacute;par&eacute; et r&eacute;f&eacute;rencez-le depuis le projet console.</p></li></ul></li></ul></section><div class="last-modified">29 août 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="100-00-final-project.html" class="navigation-links__prev">Projet : Gestionnaire de Contacts en Ligne de Commande (CLI)</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

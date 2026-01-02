@@ -1,0 +1,151 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-01-02T15:12:45.042734"><title>Module 8 : Persistance et &Eacute;change de Donn&eacute;es | .NET et C#</title><script type="application/json" id="virtual-toc-data">[{"id":"partie-1-l-essentiel-ma-triser-le-syst-me-de-fichiers-et-le-format-json","level":0,"title":"Partie 1 : L’essentiel – Maîtriser le Système de Fichiers et le format JSON","anchor":"#partie-1-l-essentiel-ma-triser-le-syst-me-de-fichiers-et-le-format-json"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 8 : Persistance et &Eacute;change de Donn&eacute;es | .NET et C#"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content=".NET et C# Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08-1.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 8 : Persistance et &Eacute;change de Donn&eacute;es | .NET et C#"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08-1.html#webpage",
+    "url": "writerside-documentation/module-08-1.html",
+    "name": "Module 8 : Persistance et &Eacute;change de Donn&eacute;es | .NET et C#",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": ".NET et C# Help"
+}</script><!-- End Schema.org --></head><body data-id="Module-08-1" data-main-title="Module 8 : Persistance et Échange de Données" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>.NET et C#  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="Module-08-1" id="Module-08-1.md">Module 8 : Persistance et Échange de Données</h1><section class="chapter"><h2 id="partie-1-l-essentiel-ma-triser-le-syst-me-de-fichiers-et-le-format-json" data-toc="partie-1-l-essentiel-ma-triser-le-syst-me-de-fichiers-et-le-format-json">Partie 1 : L&rsquo;essentiel &ndash; Ma&icirc;triser le Syst&egrave;me de Fichiers et le format JSON</h2><section class="chapter"><h3 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h3><ul class="list _bullet" id="-eh57vh_13"><li class="list__item" id="-eh57vh_15"><p id="-eh57vh_19">Naviguer et manipuler des fichiers et r&eacute;pertoires avec <code class="code" id="-eh57vh_20">System.IO</code>.</p></li><li class="list__item" id="-eh57vh_16"><p id="-eh57vh_21">Comprendre le concept de s&eacute;rialisation et d&eacute;s&eacute;rialisation.</p></li><li class="list__item" id="-eh57vh_17"><p id="-eh57vh_22">Utiliser <code class="code" id="-eh57vh_23">System.Text.Json</code> pour sauvegarder et charger des objets complexes.</p></li><li class="list__item" id="-eh57vh_18"><p id="-eh57vh_24">G&eacute;rer les chemins de fichiers de mani&egrave;re multiplateforme.</p></li></ul></section><section class="chapter"><h3 id="pourquoi-est-ce-utile" data-toc="pourquoi-est-ce-utile">Pourquoi est-ce utile ?</h3><p id="-eh57vh_25">Imaginez que vous &eacute;crivez un roman magnifique sur votre ordinateur. Vous tapez des milliers de mots, mais vous n'enregistrez jamais. Si une coupure de courant survient, tout votre travail dispara&icirc;t car il n'existait que dans la m&eacute;moire vive (RAM) de l'ordinateur.</p><p id="-eh57vh_26">En tant que d&eacute;veloppeur, vous aurez presque toujours besoin que vos donn&eacute;es &quot;survivent&quot; &agrave; la fermeture de l'application. Que ce soit pour sauvegarder un score de jeu, une liste de clients ou la configuration d'un logiciel, savoir transformer un objet vivant en m&eacute;moire en un fichier stock&eacute; sur le disque est une comp&eacute;tence fondamentale.</p></section><section class="chapter"><h3 id="1-naviguer-dans-le-disque-system-io" data-toc="1-naviguer-dans-le-disque-system-io">1. Naviguer dans le disque : System.IO</h3><section class="chapter"><h4 id="l-analogie-du-classeur-de-bureau" data-toc="l-analogie-du-classeur-de-bureau">L'analogie du classeur de bureau</h4><p id="-eh57vh_34">Travailler avec <code class="code" id="-eh57vh_35">System.IO</code>, c'est comme &ecirc;tre un employ&eacute; de bureau devant un immense meuble de classement. <code class="code" id="-eh57vh_36">Directory</code> est l'outil qui vous permet de cr&eacute;er des tiroirs (dossiers), et <code class="code" id="-eh57vh_37">File</code> est l'outil qui vous permet de cr&eacute;er, lire ou supprimer les chemises cartonn&eacute;es (fichiers) &agrave; l'int&eacute;rieur.</p></section><section class="chapter"><h4 id="le-probl-me" data-toc="le-probl-me">Le probl&egrave;me</h4><p id="-eh57vh_38">Comment cr&eacute;er un dossier de sauvegarde et y placer un fichier texte sans risquer de faire planter l'application si le dossier existe d&eacute;j&agrave; ?</p></section><section class="chapter"><h4 id="la-solution" data-toc="la-solution">La solution</h4><p id="-eh57vh_39">L'espace de noms <code class="code" id="-eh57vh_40">System.IO</code> fournit des classes statiques puissantes. Une bonne pratique est de toujours v&eacute;rifier l'existence d'un chemin avant d'agir.</p></section><section class="chapter"><h4 id="exemple-concret" data-toc="exemple-concret">Exemple concret</h4><div class="code-block" data-lang="csharp">
+using System.IO;
+
+public class LogManager
+{
+    public void WriteLog(string message)
+    {
+        string folder = &quot;Logs&quot;;
+        string fileName = &quot;log.txt&quot;;
+        // Combine gère les séparateurs / ou \ selon l'OS
+        string path = Path.Combine(folder, fileName);
+
+        // Vérifier et créer le dossier
+        if (!Directory.Exists(folder))
+        {
+            Directory.CreateDirectory(folder);
+        }
+
+        // Ajouter le texte (crée le fichier s'il n'existe pas)
+        File.AppendAllText(path, $&quot;{DateTime.Now}: {message}\n&quot;);
+    }
+}
+</div></section><section class="chapter"><h4 id="exercice-1-cr-ateur-de-dossier-s-curis" data-toc="exercice-1-cr-ateur-de-dossier-s-curis">Exercice 1 : Cr&eacute;ateur de dossier s&eacute;curis&eacute;</h4><p id="-eh57vh_42">&Eacute;crivez une m&eacute;thode <code class="code" id="-eh57vh_43">SetupProject(string projectName)</code> qui cr&eacute;e un dossier au nom du projet, et &agrave; l'int&eacute;rieur, trois sous-dossiers : &quot;Data&quot;, &quot;Export&quot;, et &quot;Temp&quot;.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="csharp">
+using System.IO;
+
+public class ProjectInitializer
+{
+    public void SetupProject(string projectName)
+    {
+        string[] subFolders = { &quot;Data&quot;, &quot;Export&quot;, &quot;Temp&quot; };
+
+        foreach (string sub in subFolders)
+        {
+            string fullPath = Path.Combine(projectName, sub);
+            
+            if (!Directory.Exists(fullPath))
+            {
+                Directory.CreateDirectory(fullPath);
+                Console.WriteLine($&quot;Créé : {fullPath}&quot;);
+            }
+        }
+    }
+}
+</div></div></div></section></section><section class="chapter"><h3 id="2-le-format-json-emballer-vos-objets" data-toc="2-le-format-json-emballer-vos-objets">2. Le format JSON : Emballer vos objets</h3><section class="chapter"><h4 id="l-analogie-des-meubles-en-kit" data-toc="l-analogie-des-meubles-en-kit">L'analogie des meubles en kit</h4><p id="-eh57vh_50">Imaginez que vous voulez envoyer une armoire &agrave; un ami. Vous ne pouvez pas l'envoyer mont&eacute;e. Vous la d&eacute;montez, vous mettez toutes les pi&egrave;ces et la notice dans un carton plat : c'est la <span class="control" id="-eh57vh_51">S&eacute;rialisation</span>. Votre ami re&ccedil;oit le carton et remonte l'armoire : c'est la <span class="control" id="-eh57vh_52">D&eacute;s&eacute;rialisation</span>. Le format JSON est ce carton plat : l&eacute;ger, standardis&eacute; et facile &agrave; transporter.</p></section><section class="chapter"><h4 id="la-notion" data-toc="la-notion">La notion</h4><p id="-eh57vh_53">Le JSON (JavaScript Object Notation) est le format d'&eacute;change de donn&eacute;es le plus utilis&eacute; au monde. En .NET, nous utilisons <code class="code" id="-eh57vh_54">System.Text.Json</code> pour transformer nos objets C# en texte JSON et inversement.</p></section><section class="chapter"><h4 id="exemple-concret_1" data-toc="exemple-concret_1">Exemple concret</h4><div class="code-block" data-lang="csharp">
+using System.Text.Json;
+
+public class Player
+{
+    public string Name { get; set; }
+    public int Level { get; set; }
+    public List&lt;string&gt; Inventory { get; set; }
+}
+
+// ... Dans le code principal
+var player = new Player 
+{ 
+    Name = &quot;Aragorn&quot;, 
+    Level = 10, 
+    Inventory = new List&lt;string&gt; { &quot;Sword&quot;, &quot;Cloak&quot; } 
+};
+
+// Sérialisation (Objet -&gt; Texte)
+string jsonString = JsonSerializer.Serialize(player);
+File.WriteAllText(&quot;player.json&quot;, jsonString);
+
+// Désérialisation (Texte -&gt; Objet)
+string savedJson = File.ReadAllText(&quot;player.json&quot;);
+Player restoredPlayer = JsonSerializer.Deserialize&lt;Player&gt;(savedJson);
+</div></section><section class="chapter"><h4 id="diagramme-de-structure-de-donn-es" data-toc="diagramme-de-structure-de-donn-es">Diagramme de structure de donn&eacute;es</h4><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="273px" preserveAspectRatio="none" style="width:229px;height:273px;background:#FFFFFF;" version="1.1" viewBox="0 0 229 273" width="229px" zoomAndPan="magnify"><defs/><g><!--class Player--><g id="elem_Player"><rect codeLine="2" fill="#F1F1F1" height="97.4648" id="Player" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="180" x="24" y="7"/><ellipse cx="89.25" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1.0;"/><path d="M92.2231,28.6431 Q91.6421,28.9419 91.0029,29.0913 Q90.3638,29.2407 89.6582,29.2407 Q87.1514,29.2407 85.8315,27.5889 Q84.5117,25.937 84.5117,22.8159 Q84.5117,19.6865 85.8315,18.0347 Q87.1514,16.3828 89.6582,16.3828 Q90.3638,16.3828 91.0112,16.5322 Q91.6587,16.6816 92.2231,16.9805 L92.2231,19.7031 Q91.5923,19.1221 90.9988,18.8523 Q90.4053,18.5825 89.7744,18.5825 Q88.4297,18.5825 87.7449,19.6492 Q87.0601,20.7158 87.0601,22.8159 Q87.0601,24.9077 87.7449,25.9744 Q88.4297,27.041 89.7744,27.041 Q90.4053,27.041 90.9988,26.7712 Q91.5923,26.5015 92.2231,25.9204 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="41" x="109.75" y="28.291">Player</text><line style="stroke:#181818;stroke-width:0.5;" x1="25" x2="203" y1="39" y2="39"/><ellipse cx="35" cy="52.7441" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="84" x="44" y="56.5352">String Name</text><ellipse cx="35" cy="69.2324" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="56" x="44" y="73.0234">int Level</text><ellipse cx="35" cy="85.7207" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="154" x="44" y="89.5117">List&lt;String&gt; Inventory</text><line style="stroke:#181818;stroke-width:0.5;" x1="25" x2="203" y1="96.4648" y2="96.4648"/></g><g id="elem_GMN3"><path d="M6,164.47 L6,266.3333 A0,0 0 0 0 6,266.3333 L222,266.3333 A0,0 0 0 0 222,266.3333 L222,174.47 L212,164.47 L118,164.47 L114,104.9 L110,164.47 L6,164.47 A0,0 0 0 0 6,164.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M212,164.47 L212,174.47 L222,174.47 L212,164.47 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="133" x="12" y="182.0384">Format JSON g&#233;n&#233;r&#233; :</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="4" x="12" y="197.3489">{</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="118" x="20" y="212.6595">"Name": "Aragorn",</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="70" x="20" y="227.97">"Level": 10,</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="187" x="20" y="243.2805">"Inventory": ["Sword", "Cloak"]</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="4" x="12" y="258.5911">}</text></g><!--SRC=[FOv12i8m44NtESLdjdQXsoA2289Igj2bk8WsbcAQWMce5Ec1UevUpCIAo__cpxovMzssE5lT6y5R0Ol2I-qgvBenCTRE8pETiJ5aTUlNSs63W-kCyooz6fHox0rkx3qtuCVlO5ZPipJQurYSSbJJwAPHfX5fc4GPGD53AMWhkc9nbCpugmnyjVo1lot02nKlbf8IqCwoVj8rT0PbN8dunmS0]--></g></svg></div></section></section><section class="chapter"><h3 id="exercice-2-sauvegarde-de-catalogue" data-toc="exercice-2-sauvegarde-de-catalogue">Exercice 2 : Sauvegarde de catalogue</h3><p id="-eh57vh_58">Vous avez une classe <code class="code" id="-eh57vh_60">Product</code> (Name, Price). &Eacute;crivez une m&eacute;thode qui re&ccedil;oit une liste de produits et la sauvegarde dans un fichier &quot;catalog.json&quot;.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-2" data-toc="correction-exercice-2">Correction exercice 2</h4></div><div class="collapse__content"><div class="code-block" data-lang="csharp">
+using System.Text.Json;
+using System.IO;
+
+public class Product
+{
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+}
+
+public class CatalogService
+{
+    public void SaveCatalog(List&lt;Product&gt; products)
+    {
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(products, options);
+        File.WriteAllText(&quot;catalog.json&quot;, json);
+    }
+}
+</div></div></div></section></section><section class="chapter"><h3 id="tp-le-gestionnaire-de-profils-utilisateurs" data-toc="tp-le-gestionnaire-de-profils-utilisateurs">TP : Le Gestionnaire de Profils Utilisateurs</h3><section class="chapter"><h4 id="nonc" data-toc="nonc">&Eacute;nonc&eacute;</h4><p id="-eh57vh_65">Vous allez cr&eacute;er un petit syst&egrave;me de persistance pour les profils d'une application.</p><p id="-eh57vh_66"><span class="control" id="-eh57vh_68">&Eacute;tapes :</span></p><ol class="list _decimal" id="-eh57vh_67" type="1"><li class="list__item" id="-eh57vh_69"><p id="-eh57vh_73">Cr&eacute;ez une classe <code class="code" id="-eh57vh_74">UserProfile</code> avec <code class="code" id="-eh57vh_75">Username</code>, <code class="code" id="-eh57vh_76">Email</code> et <code class="code" id="-eh57vh_77">LastLogin</code> (DateTime).</p></li><li class="list__item" id="-eh57vh_70"><p id="-eh57vh_78">Cr&eacute;ez une classe <code class="code" id="-eh57vh_79">ProfileStore</code> qui poss&egrave;de une m&eacute;thode <code class="code" id="-eh57vh_80">SaveProfile(UserProfile profile)</code>. Cette m&eacute;thode doit enregistrer le profil dans un dossier nomm&eacute; &quot;Profiles&quot;, en utilisant le nom d'utilisateur comme nom de fichier (ex: <code class="code" id="-eh57vh_81">Profiles/alice.json</code>).</p></li><li class="list__item" id="-eh57vh_71"><p id="-eh57vh_82">Ajoutez une m&eacute;thode <code class="code" id="-eh57vh_83">LoadProfile(string username)</code> qui lit le fichier correspondant et retourne l'objet <code class="code" id="-eh57vh_84">UserProfile</code>.</p></li><li class="list__item" id="-eh57vh_72"><p id="-eh57vh_85">G&eacute;rez les erreurs : si le fichier n'existe pas, la m&eacute;thode <code class="code" id="-eh57vh_86">LoadProfile</code> doit retourner <code class="code" id="-eh57vh_87">null</code>.</p></li></ol></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h4></div><div class="collapse__content"><div class="code-block" data-lang="csharp">
+using System;
+using System.IO;
+using System.Text.Json;
+
+public class UserProfile
+{
+    public string Username { get; set; }
+    public string Email { get; set; }
+    public DateTime LastLogin { get; set; }
+}
+
+public class ProfileStore
+{
+    private const string FolderName = &quot;Profiles&quot;;
+
+    public ProfileStore()
+    {
+        if (!Directory.Exists(FolderName))
+        {
+            Directory.CreateDirectory(FolderName);
+        }
+    }
+
+    public void SaveProfile(UserProfile profile)
+    {
+        if (profile == null) return;
+
+        string fileName = $&quot;{profile.Username.ToLower()}.json&quot;;
+        string path = Path.Combine(FolderName, fileName);
+        
+        string json = JsonSerializer.Serialize(profile);
+        File.WriteAllText(path, json);
+    }
+
+    public UserProfile LoadProfile(string username)
+    {
+        string path = Path.Combine(FolderName, $&quot;{username.ToLower()}.json&quot;);
+
+        if (!File.Exists(path))
+        {
+            return null;
+        }
+
+        string json = File.ReadAllText(path);
+        return JsonSerializer.Deserialize&lt;UserProfile&gt;(json);
+    }
+}
+</div></div></div></section></section><section class="chapter"><h3 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h3><p id="-eh57vh_90"><span class="control" id="-eh57vh_95">Questions ouvertes :</span></p><ol class="list _decimal" id="-eh57vh_91" type="1"><li class="list__item" id="-eh57vh_96"><p id="-eh57vh_98">Pourquoi est-il pr&eacute;f&eacute;rable d'utiliser <code class="code" id="-eh57vh_99">Path.Combine</code> plut&ocirc;t que de concat&eacute;ner des cha&icirc;nes de caract&egrave;res pour les chemins ?</p></li><li class="list__item" id="-eh57vh_97"><p id="-eh57vh_100">Quelle est la diff&eacute;rence entre la s&eacute;rialisation et la d&eacute;s&eacute;rialisation ?</p></li></ol><p id="-eh57vh_92"><span class="control" id="-eh57vh_101">QCM :</span></p><ol class="list _decimal" id="-eh57vh_93" type="1"><li class="list__item" id="-eh57vh_102"><p id="-eh57vh_105">Quel espace de noms contient les classes pour manipuler les fichiers ?</p><ul class="list _bullet" id="-eh57vh_106"><li class="list__item" id="-eh57vh_107"><p id="-eh57vh_110">a) <code class="code" id="-eh57vh_111">System.Files</code></p></li><li class="list__item" id="-eh57vh_108"><p id="-eh57vh_112">b) <code class="code" id="-eh57vh_113">System.IO</code></p></li><li class="list__item" id="-eh57vh_109"><p id="-eh57vh_114">c) <code class="code" id="-eh57vh_115">System.Storage</code></p></li></ul></li><li class="list__item" id="-eh57vh_103"><p id="-eh57vh_116">Quelle m&eacute;thode de <code class="code" id="-eh57vh_118">File</code> permet de lire tout le contenu d'un fichier texte d'un coup ?</p><ul class="list _bullet" id="-eh57vh_117"><li class="list__item" id="-eh57vh_119"><p id="-eh57vh_122">a) <code class="code" id="-eh57vh_123">File.ReadAllText()</code></p></li><li class="list__item" id="-eh57vh_120"><p id="-eh57vh_124">b) <code class="code" id="-eh57vh_125">File.OpenAndRead()</code></p></li><li class="list__item" id="-eh57vh_121"><p id="-eh57vh_126">c) <code class="code" id="-eh57vh_127">File.GetContent()</code></p></li></ul></li><li class="list__item" id="-eh57vh_104"><p id="-eh57vh_128">Quel format est privil&eacute;gi&eacute; pour l'&eacute;change de donn&eacute;es l&eacute;ger et lisible par l'homme ?</p><ul class="list _bullet" id="-eh57vh_129"><li class="list__item" id="-eh57vh_130"><p id="-eh57vh_133">a) Binary</p></li><li class="list__item" id="-eh57vh_131"><p id="-eh57vh_134">b) JSON</p></li><li class="list__item" id="-eh57vh_132"><p id="-eh57vh_135">c) XML</p></li></ul></li></ol></section><section class="chapter"><h3 id="conclusion" data-toc="conclusion">Conclusion</h3><p id="-eh57vh_136">La persistance n'est plus un secret pour vous ! Vous savez d&eacute;sormais comment interagir avec le disque dur et transformer des objets complexes en texte structur&eacute; gr&acirc;ce au JSON. C'est la premi&egrave;re &eacute;tape pour cr&eacute;er des applications qui gardent la m&eacute;moire du travail des utilisateurs.</p><p id="-eh57vh_137"><span class="control" id="-eh57vh_140">Pistes pour aller plus loin :</span></p><ul class="list _bullet" id="-eh57vh_138"><li class="list__item" id="-eh57vh_141"><p id="-eh57vh_143">Explorez <code class="code" id="-eh57vh_144">JsonSerializerOptions</code> pour personnaliser le formatage (ex: ignorer les valeurs nulles).</p></li><li class="list__item" id="-eh57vh_142"><p id="-eh57vh_145">Apprenez &agrave; g&eacute;rer les exceptions (<code class="code" id="-eh57vh_146">IOException</code>, <code class="code" id="-eh57vh_147">UnauthorizedAccessException</code>) lors de l'acc&egrave;s aux fichiers.</p></li></ul></section><section class="chapter"><h3 id="suggestions-de-projets" data-toc="suggestions-de-projets">Suggestions de projets</h3><ul class="list _bullet" id="-eh57vh_148"><li class="list__item" id="-eh57vh_149"><p id="-eh57vh_151"><span class="control" id="-eh57vh_153">Carnet de contacts (D&eacute;butant) :</span> Une application console qui permet d'ajouter des contacts et de les sauvegarder dans un fichier JSON unique.</p><ul class="list _bullet" id="-eh57vh_152"><li class="list__item" id="-eh57vh_154"><p id="-eh57vh_155"><span class="emphasis" id="-eh57vh_156">Piste technique :</span> Charger la <code class="code" id="-eh57vh_157">List&lt;Contact&gt;</code> au d&eacute;marrage, la sauvegarder &agrave; chaque ajout.</p></li></ul></li><li class="list__item" id="-eh57vh_150"><p id="-eh57vh_158"><span class="control" id="-eh57vh_160">Journal de bord quotidien (Interm&eacute;diaire) :</span> Un programme qui cr&eacute;e un fichier texte par jour (format YYYY-MM-DD.txt) dans lequel l'utilisateur peut &eacute;crire ses notes.</p><ul class="list _bullet" id="-eh57vh_159"><li class="list__item" id="-eh57vh_161"><p id="-eh57vh_162"><span class="emphasis" id="-eh57vh_163">Piste technique :</span> Utilisation de <code class="code" id="-eh57vh_164">DateTime.Now.ToString(&quot;yyyy-MM-dd&quot;)</code>.</p></li></ul></li></ul></section></section><div class="last-modified">02 janvier 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-07-2.html" class="navigation-links__prev">Module 7 : La Qualit&eacute; Logicielle par le Test 2</a><a href="module-08-2.html" class="navigation-links__next">Module 8 : Persistance et &Eacute;change de Donn&eacute;es</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

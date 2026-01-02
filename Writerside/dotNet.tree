@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="dotNet"
+                 name=".NET et C#"
+                 start-page="001-00-intro.md">
+
+    <toc-element topic="001-00-intro.md">
+        <toc-element topic="001-01-mastering-the-ecosystem.md"/>
+    </toc-element>
+    <toc-element topic="002-00-csharp-fundamentals.md">
+        <toc-element topic="002-01-csharp-beyond-fundamentals.md"/>
+    </toc-element>
+    <toc-element topic="003-00-object-oriented-programming.md">
+        <toc-element topic="003-01-polymorphism-and-abstraction.md"/>
+    </toc-element>
+    <toc-element topic="004-00-writing-robust-code.md">
+        <toc-element topic="004-01-async-code.md"/>
+    </toc-element>
+    <toc-element topic="005-00-linq-and-ado-dot-net.md">
+        <toc-element topic="005-01-introducing-orm.md"/>
+    </toc-element>
+    <toc-element topic="006-00-deployment.md">
+        <toc-element topic="006-01-publishing.md"/>
+    </toc-element>
+    <toc-element topic="module-07-1.md">
+        <toc-element topic="module-07-2.md"/>
+    </toc-element>
+    <toc-element topic="Module-08-1.md">
+        <toc-element topic="module-08-2.md"/>
+    </toc-element>
+    <toc-element topic="module-09-1.md">
+        <toc-element topic="module-09-2.md"/>
+    </toc-element>
+    <toc-element topic="module-10-1.md">
+        <toc-element topic="module-10-2.md"/>
+    </toc-element>
+    <toc-element topic="080-00-conclusion.md"/>
+    <toc-element topic="090-corrections.md"/>
+    <toc-element topic="100-00-final-project.md">
+        <toc-element topic="101-00-project-code.md"/>
+    </toc-element>
+</instance-profile>

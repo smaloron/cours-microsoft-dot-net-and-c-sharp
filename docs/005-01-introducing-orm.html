@@ -1,0 +1,227 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-01-02T15:12:49.892118"><title>Module 5 : Ma&icirc;triser les Donn&eacute;es et Introduction aux ORM - Pour aller plus loin | .NET et C#</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-devenir-le-gestionnaire-de-l-entrep-t","level":0,"title":"Introduction : Devenir le Gestionnaire de l\u0027Entrepôt","anchor":"#introduction-devenir-le-gestionnaire-de-l-entrep-t"},{"id":"1-modifier-les-donn-es-avec-ado-net-crud","level":0,"title":"1. Modifier les Données avec ADO.NET (CRUD)","anchor":"#1-modifier-les-donn-es-avec-ado-net-crud"},{"id":"2-l-assistant-robotis-introduction-aux-orm-et-entity-framework-core","level":0,"title":"2. L\u0027Assistant Robotisé : Introduction aux ORM et à Entity Framework Core","anchor":"#2-l-assistant-robotis-introduction-aux-orm-et-entity-framework-core"},{"id":"travaux-pratiques-un-mini-repository-avec-ef-core","level":0,"title":"Travaux Pratiques : Un Mini-Repository avec EF Core","anchor":"#travaux-pratiques-un-mini-repository-avec-ef-core"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion-vous-tes-pr-t-pour-les-applications-de-donn-es-modernes","level":0,"title":"Conclusion : Vous êtes Prêt pour les Applications de Données Modernes","anchor":"#conclusion-vous-tes-pr-t-pour-les-applications-de-donn-es-modernes"},{"id":"suggestions-de-projets-pour-pratiquer","level":0,"title":"Suggestions de projets pour pratiquer","anchor":"#suggestions-de-projets-pour-pratiquer"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 5 : Ma&icirc;triser les Donn&eacute;es et Introduction aux ORM - Pour aller plus loin | .NET et C#"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content=".NET et C# Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/005-01-introducing-orm.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 5 : Ma&icirc;triser les Donn&eacute;es et Introduction aux ORM - Pour aller plus loin | .NET et C#"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/005-01-introducing-orm.html#webpage",
+    "url": "writerside-documentation/005-01-introducing-orm.html",
+    "name": "Module 5 : Ma&icirc;triser les Donn&eacute;es et Introduction aux ORM - Pour aller plus loin | .NET et C#",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": ".NET et C# Help"
+}</script><!-- End Schema.org --></head><body data-id="005-01-introducing-orm" data-main-title="Module 5 : Maîtriser les Données et Introduction aux ORM - Pour aller plus loin" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="005-00-linq-and-ado-dot-net.md|Module 5 : Interroger vos Données avec LINQ et ADO.NET - L'essentiel"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>.NET et C#  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="005-01-introducing-orm" id="005-01-introducing-orm.md">Module 5 : Maîtriser les Données et Introduction aux ORM - Pour aller plus loin</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="mij5bp_11">&Agrave; la fin de cette section, vous serez capable de :</p><ul class="list _bullet" id="mij5bp_12"><li class="list__item" id="mij5bp_13"><p id="mij5bp_17"><span class="control" id="mij5bp_18">Ex&eacute;cuter</span> des commandes de modification de donn&eacute;es (<span class="control" id="mij5bp_19">INSERT</span>, <span class="control" id="mij5bp_20">UPDATE</span>, <span class="control" id="mij5bp_21">DELETE</span>) avec ADO.NET.</p></li><li class="list__item" id="mij5bp_14"><p id="mij5bp_22"><span class="control" id="mij5bp_23">R&eacute;cup&eacute;rer</span> des valeurs scalaires (un seul r&eacute;sultat) et les ID auto-g&eacute;n&eacute;r&eacute;s.</p></li><li class="list__item" id="mij5bp_15"><p id="mij5bp_24"><span class="control" id="mij5bp_25">Comprendre</span> le concept de <span class="control" id="mij5bp_26">ORM</span> (Object-Relational Mapping) et ses avantages.</p></li><li class="list__item" id="mij5bp_16"><p id="mij5bp_27"><span class="control" id="mij5bp_28">Avoir un aper&ccedil;u</span> d' <span class="control" id="mij5bp_29">Entity Framework Core</span>, l'ORM de r&eacute;f&eacute;rence de l'&eacute;cosyst&egrave;me .NET.</p></li></ul></section><section class="chapter"><h2 id="introduction-devenir-le-gestionnaire-de-l-entrep-t" data-toc="introduction-devenir-le-gestionnaire-de-l-entrep-t">Introduction : Devenir le Gestionnaire de l'Entrep&ocirc;t</h2><p id="mij5bp_30">Dans la premi&egrave;re partie, vous &eacute;tiez un analyste : vous saviez trouver et extraire des informations de l'entrep&ocirc;t de donn&eacute;es. Maintenant, vous allez obtenir les cl&eacute;s de l'entrep&ocirc;t et devenir le gestionnaire. Votre r&ocirc;le s'&eacute;tend : vous allez non seulement consulter les stocks, mais aussi <span class="control" id="mij5bp_32">ajouter</span> de nouvelles marchandises, <span class="control" id="mij5bp_33">mettre &agrave; jour</span> les &eacute;tiquettes et <span class="control" id="mij5bp_34">retirer</span> les articles obsol&egrave;tes.</p><p id="mij5bp_31">Cela implique plus de responsabilit&eacute;s. Une mauvaise manipulation peut corrompre les donn&eacute;es. Nous allons donc voir comment effectuer ces op&eacute;rations de mani&egrave;re s&ucirc;re avec ADO.NET. Puis, nous d&eacute;couvrirons une technologie r&eacute;volutionnaire qui vous donne un &quot;assistant robotis&eacute;&quot; pour g&eacute;rer l'entrep&ocirc;t : les <span class="control" id="mij5bp_35">ORM</span>. Cet assistant comprend directement vos objets C# et se charge de les traduire en op&eacute;rations complexes sur la base de donn&eacute;es, vous &eacute;vitant un travail fastidieux et r&eacute;p&eacute;titif.</p></section><section class="chapter"><h2 id="1-modifier-les-donn-es-avec-ado-net-crud" data-toc="1-modifier-les-donn-es-avec-ado-net-crud">1. Modifier les Donn&eacute;es avec ADO.NET (CRUD)</h2><p id="mij5bp_36">Les op&eacute;rations de modification (<span class="control" id="mij5bp_41">C</span>reate, <span class="control" id="mij5bp_42">U</span>pdate, <span class="control" id="mij5bp_43">D</span>elete) sont similaires &agrave; la lecture, mais avec une diff&eacute;rence cl&eacute; : au lieu d'utiliser <code class="code" id="mij5bp_44">ExecuteReader()</code>, on utilise <code class="code" id="mij5bp_45">ExecuteNonQuery()</code>. Cette m&eacute;thode ex&eacute;cute la commande et retourne simplement le <span class="control" id="mij5bp_46">nombre de lignes affect&eacute;es</span> par l'op&eacute;ration.</p><section class="chapter"><h3 id="ins-rer-des-donn-es-insert" data-toc="ins-rer-des-donn-es-insert">Ins&eacute;rer des donn&eacute;es (<code class="code" id="mij5bp_51">INSERT</code>)</h3><p id="mij5bp_48">L'insertion est simple, mais un d&eacute;fi courant est de r&eacute;cup&eacute;rer l'ID auto-g&eacute;n&eacute;r&eacute; par la base de donn&eacute;es (la cl&eacute; primaire) pour l'enregistrement que l'on vient de cr&eacute;er. La plupart des SGBD proposent un moyen de le faire en une seule requ&ecirc;te.</p><div class="code-block" data-lang="csharp">
+using System;
+using Microsoft.Data.SqlClient;
+
+class AdoNetInsert
+{
+    static void Main(string[] args)
+    {
+        string connectionString = &quot;Server=localhost;Database=MaBD;Trusted_Connection=True;TrustServerCertificate=True;&quot;;
+        string newProductName = &quot;Casque Audio&quot;;
+        decimal newProductPrice = 99.99m; // 'm' pour le type decimal
+
+        try
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                
+                // La requête SQL pour insérer ET récupérer le nouvel ID.
+                // SCOPE_IDENTITY() est spécifique à SQL Server.
+                string sql = &quot;INSERT INTO Products (Name, Price) VALUES (@name, @price);&quot; +
+                             &quot;SELECT CAST(SCOPE_IDENTITY() as int);&quot;;
+                
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue(&quot;@name&quot;, newProductName);
+                    command.Parameters.AddWithValue(&quot;@price&quot;, newProductPrice);
+
+                    // ExecuteScalar() est parfait pour récupérer une seule valeur.
+                    int newProductId = (int)command.ExecuteScalar();
+                    
+                    Console.WriteLine(
+                        $&quot;Produit '{newProductName}' créé avec l'ID : {newProductId}&quot;
+                    );
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($&quot;Erreur : {ex.Message}&quot;);
+        }
+    }
+}
+</div><ul class="list _bullet" id="mij5bp_50"><li class="list__item" id="mij5bp_52"><p id="mij5bp_53"><code class="code" id="mij5bp_54">ExecuteScalar()</code>: Ex&eacute;cute une requ&ecirc;te et retourne la premi&egrave;re valeur de la premi&egrave;re ligne du r&eacute;sultat. Id&eacute;al pour les <code class="code" id="mij5bp_55">COUNT(*)</code>, les <code class="code" id="mij5bp_56">MAX(Price)</code> ou, comme ici, pour r&eacute;cup&eacute;rer un ID.</p></li></ul></section><section class="chapter"><h3 id="mettre-jour-et-supprimer-des-donn-es-update-delete" data-toc="mettre-jour-et-supprimer-des-donn-es-update-delete">Mettre &agrave; jour et Supprimer des donn&eacute;es (<code class="code" id="mij5bp_61">UPDATE</code>, <code class="code" id="mij5bp_62">DELETE</code>)</h3><p id="mij5bp_58">Ces deux op&eacute;rations sont tr&egrave;s similaires. Elles utilisent <code class="code" id="mij5bp_63">ExecuteNonQuery()</code>. La partie la plus importante est la clause <code class="code" id="mij5bp_64">WHERE</code>, qui doit &ecirc;tre param&eacute;tr&eacute;e pour cibler pr&eacute;cis&eacute;ment la ou les lignes &agrave; modifier ou supprimer.</p><div class="code-block" data-lang="csharp">
+class AdoNetUpdateDelete
+{
+    // Méthode pour mettre à jour le prix d'un produit
+    public void UpdateProductPrice(int productId, decimal newPrice)
+    {
+        string sql = &quot;UPDATE Products SET Price = @price WHERE ProductId = @id&quot;;
+        // ... (créer connexion, commande, ajouter paramètres @price et @id)
+        // int rowsAffected = command.ExecuteNonQuery();
+        // Console.WriteLine($&quot;{rowsAffected} ligne(s) mise(s) à jour.&quot;);
+    }
+
+    // Méthode pour supprimer un produit
+    public void DeleteProduct(int productId)
+    {
+        string sql = &quot;DELETE FROM Products WHERE ProductId = @id&quot;;
+        // ... (créer connexion, commande, ajouter paramètre @id)
+        // int rowsAffected = command.ExecuteNonQuery();
+        // Console.WriteLine($&quot;{rowsAffected} ligne(s) supprimée(s).&quot;);
+    }
+}
+</div><aside class="prompt" data-type="warning" data-title="" id="mij5bp_60"><p>**La prudence est de mise !** Une commande `UPDATE` ou `DELETE` sans clause `WHERE` affectera **toutes les lignes de la table**. C'est une erreur catastrophique. Assurez-vous toujours que votre clause `WHERE` est correcte et param&eacute;tr&eacute;e.</p></aside></section><section class="chapter"><h3 id="exercice-3-augmenter-le-prix-d-une-cat-gorie" data-toc="exercice-3-augmenter-le-prix-d-une-cat-gorie">Exercice 3 : Augmenter le prix d'une cat&eacute;gorie</h3><p id="mij5bp_65">Cr&eacute;ez une m&eacute;thode qui prend un ID de cat&eacute;gorie et un pourcentage d'augmentation. Cette m&eacute;thode doit augmenter le prix de tous les produits de cette cat&eacute;gorie de ce pourcentage. Par exemple, <code class="code" id="mij5bp_66">IncreaseCategoryPrice(2, 10.0)</code> augmenterait de 10% le prix de tous les produits de la cat&eacute;gorie 2. Affichez le nombre de produits dont le prix a &eacute;t&eacute; mis &agrave; jour.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-3" data-toc="correction-exercice-3">Correction exercice 3</h3></div><div class="collapse__content"><div class="code-block" data-lang="csharp">
+using System;
+using Microsoft.Data.SqlClient;
+
+class PriceUpdater
+{
+    private static string _cs = &quot;Server=localhost;Database=MaBD;Trusted_Connection=True;TrustServerCertificate=True;&quot;;
+
+    public static void IncreaseCategoryPrice(int categoryId, double percentage)
+    {
+        // On calcule le multiplicateur. Ex: +10% =&gt; 1.10
+        decimal multiplier = 1 + (decimal)(percentage / 100.0);
+
+        string sql = &quot;UPDATE Products SET Price = Price * @multiplier &quot; +
+                     &quot;WHERE CategoryId = @categoryId&quot;;
+        
+        try
+        {
+            using (var conn = new SqlConnection(_cs))
+            {
+                conn.Open();
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue(&quot;@multiplier&quot;, multiplier);
+                    cmd.Parameters.AddWithValue(&quot;@categoryId&quot;, categoryId);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    Console.WriteLine(
+                        $&quot;{rowsAffected} produit(s) de la catégorie {categoryId} &quot; +
+                        $&quot;ont été mis à jour.&quot;
+                    );
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($&quot;Erreur : {ex.Message}&quot;);
+        }
+    }
+
+    static void Main(string[] args)
+    {
+        // Augmente de 10% le prix des produits de la catégorie 1
+        IncreaseCategoryPrice(1, 10.0);
+    }
+}
+</div></div></div></section></section><section class="chapter"><h2 id="2-l-assistant-robotis-introduction-aux-orm-et-entity-framework-core" data-toc="2-l-assistant-robotis-introduction-aux-orm-et-entity-framework-core">2. L'Assistant Robotis&eacute; : Introduction aux ORM et &agrave; Entity Framework Core</h2><section class="chapter"><h3 id="le-probl-me-la-plomberie-d-ado-net" data-toc="le-probl-me-la-plomberie-d-ado-net">Le probl&egrave;me : la &quot;plomberie&quot; d'ADO.NET</h3><p id="mij5bp_74">Vous l'avez remarqu&eacute;, m&ecirc;me pour des op&eacute;rations simples, ADO.NET est verbeux :</p><ul class="list _bullet" id="mij5bp_75"><li class="list__item" id="mij5bp_77"><p id="mij5bp_81">Ouvrir/fermer les connexions.</p></li><li class="list__item" id="mij5bp_78"><p id="mij5bp_82">Cr&eacute;er les commandes, ajouter les param&egrave;tres un par un.</p></li><li class="list__item" id="mij5bp_79"><p id="mij5bp_83">Boucler sur un <code class="code" id="mij5bp_84">DataReader</code> et mapper manuellement chaque colonne &agrave; une propri&eacute;t&eacute; d'objet.</p></li><li class="list__item" id="mij5bp_80"><p id="mij5bp_85">&Eacute;crire des cha&icirc;nes de caract&egrave;res SQL, sans aide de l'IDE ni v&eacute;rification &agrave; la compilation.</p></li></ul><p id="mij5bp_76">Ce travail de &quot;plomberie&quot; est r&eacute;p&eacute;titif et source d'erreurs. Et si on pouvait simplement manipuler nos objets C# et laisser un outil intelligent g&eacute;n&eacute;rer tout ce code ADO.NET pour nous ?</p></section><section class="chapter"><h3 id="la-solution-le-mapping-objet-relationnel-orm" data-toc="la-solution-le-mapping-objet-relationnel-orm">La solution : le Mapping Objet-Relationnel (ORM)</h3><p id="mij5bp_86">Un <span class="control" id="mij5bp_94">ORM (Object-Relational Mapper)</span> est une biblioth&egrave;que qui fait le pont entre le monde orient&eacute; objet de votre application et le monde relationnel de votre base de donn&eacute;es. Son travail est de <span class="control" id="mij5bp_95">mapper</span> une classe C# (<code class="code" id="mij5bp_96">Product</code>) &agrave; une table SQL (<code class="code" id="mij5bp_97">Products</code>), et les propri&eacute;t&eacute;s de la classe aux colonnes de la table.</p><p id="mij5bp_87"><span class="control" id="mij5bp_98">Entity Framework Core (EF Core)</span> est l'ORM officiel, moderne et multiplateforme de Microsoft.</p><p id="mij5bp_88">Avec EF Core, notre code de lecture devient :</p><div class="code-block" data-lang="csharp">
+// Avant (ADO.NET)
+// (Tout le code du repository...)
+
+// Après (EF Core)
+using (var dbContext = new MyDbContext())
+{
+    var products = dbContext.Products.ToList();
+}
+</div><p id="mij5bp_90">Et le code d'insertion :</p><div class="code-block" data-lang="csharp">
+// Avant (ADO.NET)
+// (INSERT INTO... ExecuteScalar...)
+
+// Après (EF Core)
+using (var dbContext = new MyDbContext())
+{
+    var newProduct = new Product { Name = &quot;Stylo&quot;, Price = 1.99m };
+    dbContext.Products.Add(newProduct);
+    dbContext.SaveChanges(); // C'est ici que la magie opère !
+}
+</div><p id="mij5bp_92">C'est tout ! EF Core se charge de :</p><ul class="list _bullet" id="mij5bp_93"><li class="list__item" id="mij5bp_99"><p id="mij5bp_103">G&eacute;rer la connexion.</p></li><li class="list__item" id="mij5bp_100"><p id="mij5bp_104">G&eacute;n&eacute;rer la requ&ecirc;te SQL param&eacute;tr&eacute;e.</p></li><li class="list__item" id="mij5bp_101"><p id="mij5bp_105">Ex&eacute;cuter la commande.</p></li><li class="list__item" id="mij5bp_102"><p id="mij5bp_106">Mapper les r&eacute;sultats dans des objets.</p></li></ul></section><section class="chapter"><h3 id="comment-a-marche-vue-d-ensemble" data-toc="comment-a-marche-vue-d-ensemble">Comment &ccedil;a marche ? (Vue d'ensemble)</h3><ol class="list _decimal" id="mij5bp_107" type="1"><li class="list__item" id="mij5bp_110"><p id="mij5bp_113"><span class="control" id="mij5bp_114">Le DbContext</span>: C'est la classe centrale de EF Core. Elle repr&eacute;sente votre session avec la base de donn&eacute;es. Vous y d&eacute;clarez les tables que vous voulez manipuler sous forme de <code class="code" id="mij5bp_115">DbSet&lt;T&gt;</code>.</p></li><li class="list__item" id="mij5bp_111"><p id="mij5bp_116"><span class="control" id="mij5bp_117">Les Entit&eacute;s</span>: Ce sont vos classes de mod&egrave;le (POCO - Plain Old C# Object) comme <code class="code" id="mij5bp_118">Product</code> ou <code class="code" id="mij5bp_119">Employee</code>.</p></li><li class="list__item" id="mij5bp_112"><p id="mij5bp_120"><span class="control" id="mij5bp_121">LINQ to Entities</span>: La beaut&eacute; d'EF Core est qu'il int&egrave;gre un fournisseur LINQ. Vous &eacute;crivez une requ&ecirc;te LINQ, et EF Core la <span class="control" id="mij5bp_122">traduit</span> en une requ&ecirc;te SQL optimis&eacute;e !</p></li></ol><div class="code-block" data-lang="csharp">
+// Code EF Core
+var expensiveProducts = dbContext.Products
+    .Where(p =&gt; p.Price &gt; 100)
+    .OrderBy(p =&gt; p.Name)
+    .ToList();
+
+// SQL généré par EF Core (approximativement)
+// SELECT * FROM [Products] AS [p]
+// WHERE [p].[Price] &gt; 100
+// ORDER BY [p].[Name]
+</div><aside class="prompt" data-type="tip" data-title="" id="mij5bp_109"><p>**Pourquoi apprendre ADO.NET alors ?** 1. **Compr&eacute;hension** : Savoir ce que fait un ORM &quot;sous le capot&quot; est essentiel pour le d&eacute;bogage et l'optimisation. 2. **Performance** : Pour des sc&eacute;narios tr&egrave;s sp&eacute;cifiques et critiques en performance (bulk insert, requ&ecirc;tes ultra-complexes), ADO.NET (ou un micro-ORM comme Dapper) peut &ecirc;tre plus rapide. 3. **Projets existants** : Vous travaillerez certainement sur des projets qui utilisent ADO.NET directement.</p></aside></section><section class="chapter"><h3 id="exercice-4-r-crire-une-requ-te-en-mode-ef-core" data-toc="exercice-4-r-crire-une-requ-te-en-mode-ef-core">Exercice 4 : R&eacute;&eacute;crire une requ&ecirc;te en &quot;mode EF Core&quot;</h3><p id="mij5bp_123">Traduisez la requ&ecirc;te LINQ et ADO.NET de l'exercice 1 (trouver les pr&eacute;noms des personnes majeures, tri&eacute;s) en une seule requ&ecirc;te LINQ to Entities, comme si vous utilisiez EF Core. Vous n'avez pas besoin de mettre en place EF Core, juste d'&eacute;crire le code C# correspondant.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-exercice-4" data-toc="correction-exercice-4">Correction exercice 4</h3></div><div class="collapse__content"><p id="mij5bp_124">Le code est remarquablement similaire, mais le contexte est diff&eacute;rent. Au lieu d'op&eacute;rer sur une <code class="code" id="mij5bp_128">List&lt;Person&gt;</code> en m&eacute;moire, il op&egrave;re sur un <code class="code" id="mij5bp_129">DbSet&lt;Person&gt;</code> qui repr&eacute;sente la table en base de donn&eacute;es.</p><div class="code-block" data-lang="csharp">
+// dbContext est une instance de votre classe DbContext
+// qui a une propriété DbSet&lt;Person&gt; nommée People.
+
+var adultNames = dbContext.People
+    .Where(person =&gt; person.Age &gt;= 18)
+    .OrderBy(person =&gt; person.FirstName)
+    .Select(person =&gt; person.FirstName)
+    .ToList(); // .ToList() exécute la requête sur la BDD.
+
+// À ce stade, 'adultNames' est une List&lt;string&gt; en mémoire.
+foreach (var name in adultNames)
+{
+    Console.WriteLine(name);
+}
+</div><p id="mij5bp_126">La diff&eacute;rence cruciale est que le filtrage et le tri sont effectu&eacute;s <span class="control" id="mij5bp_130">par la base de donn&eacute;es</span>, ce qui est beaucoup plus efficace que de charger toute la table en m&eacute;moire pour la filtrer ensuite.</p></div></div></section></section><section class="chapter"><h2 id="travaux-pratiques-un-mini-repository-avec-ef-core" data-toc="travaux-pratiques-un-mini-repository-avec-ef-core">Travaux Pratiques : Un Mini-Repository avec EF Core</h2><p id="mij5bp_131">Ce TP est plus th&eacute;orique, car la mise en place d'EF Core demande plusieurs &eacute;tapes (installation de paquets, cr&eacute;ation du DbContext, etc.). L'objectif est de vous familiariser avec la <span class="control" id="mij5bp_138">syntaxe</span> et la <span class="control" id="mij5bp_139">philosophie</span> d'EF Core.</p><section class="chapter"><h3 id="contexte" data-toc="contexte">Contexte</h3><p id="mij5bp_140">Imaginez que vous avez d&eacute;j&agrave; configur&eacute; EF Core avec :</p><ul class="list _bullet" id="mij5bp_141"><li class="list__item" id="mij5bp_142"><p id="mij5bp_144">Une classe <code class="code" id="mij5bp_145">Product</code>.</p></li><li class="list__item" id="mij5bp_143"><p id="mij5bp_146">Un <code class="code" id="mij5bp_147">DbContext</code> nomm&eacute; <code class="code" id="mij5bp_148">StoreContext</code> qui contient <code class="code" id="mij5bp_149">public DbSet&lt;Product&gt; Products { get; set; }</code>.</p></li></ul></section><section class="chapter"><h3 id="tape-1-cr-er-un-produit" data-toc="tape-1-cr-er-un-produit">&Eacute;tape 1 : Cr&eacute;er un produit</h3><p id="mij5bp_150">&Eacute;crivez le code d'une m&eacute;thode <code class="code" id="mij5bp_151">void CreateProduct(Product product)</code> qui ajoute un nouveau produit &agrave; la base de donn&eacute;es.</p></section><section class="chapter"><h3 id="tape-2-lire-un-produit-par-son-id" data-toc="tape-2-lire-un-produit-par-son-id">&Eacute;tape 2 : Lire un produit par son ID</h3><p id="mij5bp_152">&Eacute;crivez le code d'une m&eacute;thode <code class="code" id="mij5bp_153">Product GetProductById(int id)</code> qui retourne un produit en fonction de son ID.</p></section><section class="chapter"><h3 id="tape-3-mettre-jour-un-produit" data-toc="tape-3-mettre-jour-un-produit">&Eacute;tape 3 : Mettre &agrave; jour un produit</h3><p id="mij5bp_154">&Eacute;crivez le code d'une m&eacute;thode <code class="code" id="mij5bp_155">void UpdateProduct(Product productToUpdate)</code> qui met &agrave; jour un produit existant.</p></section><section class="chapter"><h3 id="tape-4-supprimer-un-produit" data-toc="tape-4-supprimer-un-produit">&Eacute;tape 4 : Supprimer un produit</h3><p id="mij5bp_156">&Eacute;crivez le code d'une m&eacute;thode <code class="code" id="mij5bp_157">void DeleteProduct(int id)</code> qui supprime un produit par son ID.</p></section><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><div class="code-block" data-lang="csharp">
+using System.Linq;
+
+// On suppose que ces classes existent déjà.
+public class Product { public int Id { get; set; } /* ... autres props */ }
+public class StoreContext : Microsoft.EntityFrameworkCore.DbContext { public Microsoft.EntityFrameworkCore.DbSet&lt;Product&gt; Products { get; set; } }
+
+public class ProductRepositoryEfCore
+{
+    // Étape 1 : Créer
+    public void CreateProduct(Product product)
+    {
+        using (var context = new StoreContext())
+        {
+            context.Products.Add(product);
+            context.SaveChanges();
+        }
+    }
+
+    // Étape 2 : Lire
+    public Product GetProductById(int id)
+    {
+        using (var context = new StoreContext())
+        {
+            // Find est optimisé pour la recherche par clé primaire.
+            return context.Products.Find(id);
+        }
+    }
+
+    // Étape 3 : Mettre à jour
+    public void UpdateProduct(Product productToUpdate)
+    {
+        using (var context = new StoreContext())
+        {
+            context.Products.Update(productToUpdate);
+            context.SaveChanges();
+        }
+    }
+
+    // Étape 4 : Supprimer
+    public void DeleteProduct(int id)
+    {
+        using (var context = new StoreContext())
+        {
+            // On doit d'abord trouver l'entité pour la supprimer.
+            var productToDelete = context.Products.Find(id);
+            if (productToDelete != null)
+            {
+                context.Products.Remove(productToDelete);
+                context.SaveChanges();
+            }
+        }
+    }
+}
+</div></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><ol class="list _decimal" id="mij5bp_160" type="1"><li class="list__item" id="mij5bp_162"><p id="mij5bp_167"><span class="control" id="mij5bp_169">QCM : Quelle m&eacute;thode de <code class="code" id="mij5bp_170">DbCommand</code> est utilis&eacute;e pour ex&eacute;cuter une requ&ecirc;te <code class="code" id="mij5bp_171">INSERT</code> ou <code class="code" id="mij5bp_172">UPDATE</code>?</span></p><ul class="list _bullet" id="mij5bp_168"><li class="list__item" id="mij5bp_173"><p id="mij5bp_177">a) <code class="code" id="mij5bp_178">ExecuteReader()</code></p></li><li class="list__item" id="mij5bp_174"><p id="mij5bp_179">b) <code class="code" id="mij5bp_180">ExecuteScalar()</code></p></li><li class="list__item" id="mij5bp_175"><p id="mij5bp_181">c) <code class="code" id="mij5bp_182">ExecuteNonQuery()</code></p></li><li class="list__item" id="mij5bp_176"><p id="mij5bp_183">d) <code class="code" id="mij5bp_184">ExecuteUpdate()</code></p></li></ul></li><li class="list__item" id="mij5bp_163"><p id="mij5bp_185"><span class="control" id="mij5bp_186">Question ouverte :</span> Qu'est-ce qu'un ORM ? Citez au moins deux avantages &agrave; utiliser un ORM comme Entity Framework Core par rapport &agrave; ADO.NET.</p></li><li class="list__item" id="mij5bp_164"><p id="mij5bp_187"><span class="control" id="mij5bp_189">QCM : Dans Entity Framework Core, quelle m&eacute;thode d&eacute;clenche l'envoi des modifications (ajouts, mises &agrave; jour, suppressions) &agrave; la base de donn&eacute;es ?</span></p><ul class="list _bullet" id="mij5bp_188"><li class="list__item" id="mij5bp_190"><p id="mij5bp_194">a) <code class="code" id="mij5bp_195">Commit()</code></p></li><li class="list__item" id="mij5bp_191"><p id="mij5bp_196">b) <code class="code" id="mij5bp_197">SaveChanges()</code></p></li><li class="list__item" id="mij5bp_192"><p id="mij5bp_198">c) <code class="code" id="mij5bp_199">Execute()</code></p></li><li class="list__item" id="mij5bp_193"><p id="mij5bp_200">d) <code class="code" id="mij5bp_201">UpdateDatabase()</code></p></li></ul></li><li class="list__item" id="mij5bp_165"><p id="mij5bp_202"><span class="control" id="mij5bp_203">Question ouverte :</span> Pourquoi la r&eacute;cup&eacute;ration d'un ID auto-g&eacute;n&eacute;r&eacute; apr&egrave;s une insertion est-elle une op&eacute;ration importante ?</p></li><li class="list__item" id="mij5bp_166"><p id="mij5bp_204"><span class="control" id="mij5bp_206">QCM : Que fait la requ&ecirc;te LINQ suivante avec EF Core ? <code class="code" id="mij5bp_207">dbContext.Users.Where(u =&gt; u.IsActive).ToList()</code></span></p><ul class="list _bullet" id="mij5bp_205"><li class="list__item" id="mij5bp_208"><p id="mij5bp_212">a) Elle charge toute la table <code class="code" id="mij5bp_213">Users</code> en m&eacute;moire, puis la filtre en C#.</p></li><li class="list__item" id="mij5bp_209"><p id="mij5bp_214">b) Elle g&eacute;n&egrave;re une requ&ecirc;te SQL <code class="code" id="mij5bp_215">SELECT * FROM Users WHERE IsActive = 1</code> et ne charge que les r&eacute;sultats.</p></li><li class="list__item" id="mij5bp_210"><p id="mij5bp_216">c) Elle met &agrave; jour tous les utilisateurs pour qu'ils deviennent actifs.</p></li><li class="list__item" id="mij5bp_211"><p id="mij5bp_217">d) Elle ne compile pas.</p></li></ul></li></ol></section><section class="chapter"><h2 id="conclusion-vous-tes-pr-t-pour-les-applications-de-donn-es-modernes" data-toc="conclusion-vous-tes-pr-t-pour-les-applications-de-donn-es-modernes">Conclusion : Vous &ecirc;tes Pr&ecirc;t pour les Applications de Donn&eacute;es Modernes</h2><p id="mij5bp_218">Ce module vous a fait traverser le spectre de l'acc&egrave;s aux donn&eacute;es en .NET, du niveau le plus bas au plus haut niveau d'abstraction. Vous avez acquis une compr&eacute;hension compl&egrave;te et nuanc&eacute;e de la mani&egrave;re dont les applications .NET &quot;parlent&quot; aux bases de donn&eacute;es.</p><p id="mij5bp_219">Vous savez d&eacute;sormais :</p><ul class="list _bullet" id="mij5bp_220"><li class="list__item" id="mij5bp_222"><p id="mij5bp_225">Effectuer <span class="control" id="mij5bp_226">toutes les op&eacute;rations CRUD</span> de mani&egrave;re s&eacute;curis&eacute;e avec ADO.NET.</p></li><li class="list__item" id="mij5bp_223"><p id="mij5bp_227"><span class="control" id="mij5bp_228">Comprendre</span> la philosophie et les immenses gains de productivit&eacute; apport&eacute;s par les <span class="control" id="mij5bp_229">ORM</span>.</p></li><li class="list__item" id="mij5bp_224"><p id="mij5bp_230"><span class="control" id="mij5bp_231">Reconna&icirc;tre</span> la syntaxe et le mode de fonctionnement d' <span class="control" id="mij5bp_232">Entity Framework Core</span>, vous pr&eacute;parant &agrave; l'utiliser dans de futurs projets.</p></li></ul><p id="mij5bp_221">Vous avez les comp&eacute;tences n&eacute;cessaires pour construire le &quot;backend&quot; de presque n'importe quelle application, de la plus simple &agrave; la plus complexe. Le prochain module portera sur l'assemblage final : comment structurer, compiler et d&eacute;ployer votre application pour qu'elle soit utilis&eacute;e par d'autres.</p></section><section class="chapter"><h2 id="suggestions-de-projets-pour-pratiquer" data-toc="suggestions-de-projets-pour-pratiquer">Suggestions de projets pour pratiquer</h2><ol class="list _decimal" id="mij5bp_233" type="1"><li class="list__item" id="mij5bp_234"><p id="mij5bp_236"><span class="control" id="mij5bp_238">Application de gestion de t&acirc;ches (ToDo List) avec ADO.NET (Niveau : Interm&eacute;diaire)</span></p><ul class="list _bullet" id="mij5bp_237"><li class="list__item" id="mij5bp_239"><p id="mij5bp_241"><span class="control" id="mij5bp_242">Description</span>: Cr&eacute;ez une application console compl&egrave;te qui permet d'ajouter, lister, marquer comme termin&eacute;e ( UPDATE) et supprimer des t&acirc;ches stock&eacute;es dans une base de donn&eacute;es.</p></li><li class="list__item" id="mij5bp_240"><p id="mij5bp_243"><span class="control" id="mij5bp_244">Piste technique</span>: Cr&eacute;ez une classe <code class="code" id="mij5bp_245">TaskRepository</code> qui encapsule tout le code ADO.NET pour les 4 op&eacute;rations CRUD. Votre <code class="code" id="mij5bp_246">Main</code> appellera les m&eacute;thodes de ce repository.</p></li></ul></li><li class="list__item" id="mij5bp_235"><p id="mij5bp_247"><span class="control" id="mij5bp_249">Apprendre les bases d'EF Core (Niveau : Interm&eacute;diaire)</span></p><ul class="list _bullet" id="mij5bp_248"><li class="list__item" id="mij5bp_250"><p id="mij5bp_252"><span class="control" id="mij5bp_253">Description</span>: C'est le moment de se lancer ! Suivez le tutoriel officiel de Microsoft &quot;Get Started with EF Core&quot; pour cr&eacute;er une petite application console qui utilise une base de donn&eacute;es locale (SQLite ou SQL Server LocalDB).</p></li><li class="list__item" id="mij5bp_251"><p id="mij5bp_254"><span class="control" id="mij5bp_255">Piste technique</span>: Ce projet vous guidera &agrave; travers l'installation des paquets NuGet, la cr&eacute;ation du <code class="code" id="mij5bp_256">DbContext</code>, la d&eacute;finition des entit&eacute;s et l'ex&eacute;cution de vos premi&egrave;res migrations de base de donn&eacute;es. C'est le meilleur moyen de mettre en pratique la th&eacute;orie vue ici.</p></li></ul></li></ol></section><div class="last-modified">02 janvier 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="005-00-linq-and-ado-dot-net.html" class="navigation-links__prev">Module 5 : Interroger vos Donn&eacute;es avec LINQ et ADO.NET - L'essentiel</a><a href="006-00-deployment.html" class="navigation-links__next">Module 6 : G&eacute;rer son Projet et le D&eacute;ployer - L'essentiel</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
