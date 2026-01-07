@@ -260,6 +260,79 @@ var expensiveProducts = dbContext.Products
 3.  **Projets existants** : Vous travaillerez certainement sur des projets qui utilisent ADO.NET directement.
 </tip>
 
+### Mise en oeuvre d'Entity Framework
+
+#### Installation
+
+Il faut tout d'abord installer quelques packages avec Nuget :
+
+- Microsoft.EntityFrameworkCore
+- Npgsql.EntityFrameworkCore.PostgreSQL (pour utiliser Postgre)
+- Microsoft.EntityFrameworkCore.Tools
+
+#### Création de l'entité et mapping ORM
+
+C'est une classe C# simple (POCO). Elle est la **représentation logique** d'une donnée.
+
+- **Rôle :** Transporter les données dans votre application.
+- **Analogie :** C'est une fiche cartonnée remplie d'informations sur un produit spécifique.
+
+```c#
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+[Table("products")]
+public class Product
+{
+    [Key]
+    public int Id { get; set; }
+
+    [Required]
+    [Column("name")]
+    [MaxLength(200)]
+    public string Name { get; set; }
+
+    [Column("price", TypeName = "numeric(10,2)")]
+    public decimal Price { get; set; }
+}
+
+```
+
+#### Création dun contexte
+
+C'est l'élément le plus important d'EF Core. Il fait le lien entre les deux mondes.
+
+- **Le Mapping :** Grâce aux attributs (comme `[Table]` ou `[Column]`), le DbContext sait que la propriété C# `Price`
+  correspond à la colonne SQL `price`.
+- **Le Suivi des modifications (Change Tracking) :** Quand vous modifiez une propriété d'un objet `Product`, le
+  DbContext le remarque. Lorsque vous appelez `SaveChanges()`, il génère automatiquement la commande SQL `UPDATE`
+  correspondante.
+- **La Traduction LINQ :** Lorsque vous écrivez `Products.Where(p => p.Price > 10)`, le DbContext traduit cela en
+  `SELECT * FROM products WHERE price > 10`.
+
+**Schéma du flux de données :**
+
+```text
+[ Application C# ]  <-- (Objets/Entités) -->  [ DbContext ]  <-- (SQL/Requêtes) -->  [ Base de Données PostgreSQL ]
+```
+
+```c#
+using Microsoft.EntityFrameworkCore;
+
+public class StoreContext : DbContext
+{
+    // Cette propriété représente la table "products"
+    public DbSet<Product> Products { get; set; }
+
+    // Configuration de la connexion à PostgreSQL
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseNpgsql("Host=localhost;Database=MaBD;Username=postgres;Password=mon_mot_de_passe");
+    }
+}
+```
+
+
 ### Exercice 4 : Réécrire une requête en "mode EF Core"
 
 Traduisez la requête LINQ et ADO.NET de l'exercice 1 (trouver les prénoms des personnes majeures, triés) en une seule
